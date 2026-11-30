@@ -9,7 +9,7 @@ The core uses **only the Python standard library** (Python 3.9+). You don't need
 ## Quick start
 
 **See the dashboard (easiest):**
-- **Online, nothing to install:** [LIVE_LINK]
+- **Online, nothing to install:** **https://ktp-volunteer-matching.streamlit.app/** (if it has been idle, click "Yes, get this app back up" and wait about 30 seconds)
 - **On your computer:** double-click `run_dashboard.bat` (Windows) or run `sh run_dashboard.sh` (macOS/Linux). It installs Streamlit once if needed, then opens the page in your browser. Use the sidebar to switch between Case A and Case B or change any input.
 
 **Command line (no installs, Python 3.9+):**
