@@ -1,0 +1,17 @@
+{
+  "_note": "Wording test. These phrasings were written AFTER the concept map was built and were NOT used to tune it. Each lists the concepts a person would expect to be recognised. Failures are kept on purpose: they show the limit of a hand-built concept map.",
+  "items": [
+    {"text": "Support individuals to get online", "expect": ["one_to_one", "getting_online"]},
+    {"text": "Sit with someone and help them fill in a benefits application on the computer", "expect": ["one_to_one", "digital_support"]},
+    {"text": "Buddy up with an isolated person on video calls", "expect": ["one_to_one", "digital_support"]},
+    {"text": "Show residents how to book GP appointments on the NHS app", "expect": ["digital_support"]},
+    {"text": "Teach a small class how to use email", "expect": ["group", "digital_support"]},
+    {"text": "One-to-one IT help in the library", "expect": ["one_to_one", "digital_support"]},
+    {"text": "Help people set up online banking", "expect": ["digital_support"]},
+    {"text": "Run a drop-in internet session for groups", "expect": ["getting_online", "group"]},
+    {"text": "Mentor a young person 1:1 with their reading", "expect": ["one_to_one", "mentoring", "literacy_support"]},
+    {"text": "Chat in English with newcomers, one at a time", "expect": ["language_support", "one_to_one"]},
+    {"text": "Sort donations at the food bank with other volunteers", "expect": ["food_support", "group"]},
+    {"text": "Help a learner practise using a smartphone", "expect": ["smartphone_skills"]}
+  ]
+}

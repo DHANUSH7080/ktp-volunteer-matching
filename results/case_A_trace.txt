@@ -1,0 +1,119 @@
+====================================================================================================
+Case A - Online or in person
+====================================================================================================
+Input: "I'd like to help people one to one, ideally using the digital support skills I already have.
+I can only volunteer on weekday evenings. Online is fine, but I can't travel more than three miles.
+I don't know if my safeguarding clearance is valid for a new role."
+
+How the input was read (requirements first, then preferences):
+type           field                   value                            source     words                                                       
+-------------  ----------------------  -------------------------------  ---------  ------------------------------------------------------------
+hard limit     availability            Mon, Tue, Wed, Thu, Fri evening  volunteer  'I can only volunteer on weekday evenings' -> weekday evenin
+hard limit     online_ok               True                             volunteer  Online is fine                                              
+hard limit     in_person_ok            True                             volunteer  I can't travel more than three miles (so in person is possib
+hard limit     max_travel_miles        3                                volunteer  I can't travel more than three miles                        
+fact (status)  safeguarding_clearance  held_validity_unknown            volunteer  I don't know if my safeguarding clearance is valid for a new
+preference     one_to_one              weight 0.6                       volunteer  I'd like to help people one to one                          
+preference     digital_support         weight 0.4                       volunteer  ideally using the digital support skills I already have     
+Assumptions made:
+  - A1 (R8): 'weekday' means Monday to Friday, so Friday evening counts.
+
+SHORTLIST (up to 3):
+  1. Digital access buddy  --  Strong fit  (fit 1.00 x confidence 1.00 = 1.00)
+     For the volunteer: Matches what you asked for: one-to-one support; helping people get online is
+     a kind of digital support. Works for you: Wednesday evening is within your availability;
+     online, which you said is fine.
+  2. Form-filling volunteer  --  Strong fit, not yet confirmed  (fit 1.00 x confidence 0.80 = 0.80)
+     For the volunteer: Matches what you asked for: one-to-one support; help with online forms is a
+     kind of digital support. Works for you: Thursday evening is within your availability. Still to
+     confirm: in person, but the distance is not recorded, so we can't confirm it is within 3 miles.
+     The coordinator will find this out.
+     Coordinator to check: Ask the organisation for the venue location of 'Form-filling volunteer'
+     and confirm it is within the volunteer's travel limit.
+  3. Digital skills facilitator  --  Viable, weaker fit  (fit 0.40 x confidence 1.00 = 0.40)
+     For the volunteer: Matches what you asked for: smartphone and device skills is a kind of
+     digital support. Doesn't match: group or team work, not one-to-one support. Works for you:
+     Friday evening is within your availability; 1 mile away, within your 3-mile limit.
+
+NOT RECOMMENDED, AND WHY:
+  - Youth reading mentor: ranked 4: weaker fit, not yet confirmed (score 0.30); Matches what you
+  asked for: one-to-one support. Doesn't match: no sign of digital support. Works for you: Thursday
+  evening is within your availability; 2 miles away, within your 3-mile limit. Still to confirm: it
+  needs verified safeguarding clearance; you hold one but don't know if it is valid for this role.
+  The coordinator will help you check this before you start.
+  - Food parcel packer: feasible, but fit 0.00 is below the 0.25 threshold (group or team work, not
+  one-to-one support; no sign of digital support)
+  - Conversation partner: 5 miles away, beyond your 3-mile limit
+  - Community café host: Tuesday morning or Tuesday afternoon is outside your availability
+
+BEST NEXT QUESTIONS (the answers that would change this shortlist most):
+  1. Ask the coordinator: How far is the 'Form-filling volunteer' venue from the volunteer? (limit 3
+  miles)
+     If yes -> Digital access buddy, Form-filling volunteer, Digital skills facilitator.  If no ->
+     Digital access buddy, Digital skills facilitator, Youth reading mentor.
+  2. Ask the volunteer, then coordinator: What type of DBS check is your certificate (basic,
+  standard or enhanced), does it cover the child workforce, and is it on the DBS Update Service?
+     If yes -> Digital access buddy, Form-filling volunteer, Youth reading mentor.  If no -> Digital
+     access buddy, Form-filling volunteer, Digital skills facilitator.
+
+NEAR MISSES (excluded by one of the volunteer's own limits; for discussion, not to push):
+  - If the volunteer could travel up to 5 miles (now 3): Conversation partner would be 'Viable, weaker fit' (fit 0.60).
+
+FULL TRACE (every role, every check):
+  [CONFIRMED] Digital access buddy: fit 1.00, confidence 1.00
+      PASS     availability             Wednesday evening is within your availability
+      PASS     location                 online, which you said is fine
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 1.0 x w0.6  one_to_one       one-to-one support
+      fit 1.0 x w0.4  digital_support  helping people get online is a kind of digital support
+      record facts: slots=['WednesdayEvening'] (normalised); mode='online' (record); distance_miles=None (record); requirements=[] (record); format='one_to_one' (derived)
+      tags: R9: 'digital access'->getting_online, 'individually'->one_to_one
+  [UNCONFIRMED] Form-filling volunteer: fit 1.00, confidence 0.80
+      PASS     availability             Thursday evening is within your availability
+      UNKNOWN  location                 in person, but the distance is not recorded, so we can't confirm it is within 3 miles
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 1.0 x w0.6  one_to_one       one-to-one support
+      fit 1.0 x w0.4  digital_support  help with online forms is a kind of digital support
+      record facts: slots=['ThursdayEvening'] (normalised); mode='in_person' (record); distance_miles=None (missing); requirements=[] (record); format='one_to_one' (derived)
+      tags: R9: 'individually'->one_to_one, 'online forms'->online_forms, 'form filling'->form_help
+  [CONFIRMED] Digital skills facilitator: fit 0.40, confidence 1.00
+      PASS     availability             Friday evening is within your availability
+      PASS     location                 1 mile away, within your 3-mile limit
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 0.0 x w0.6  one_to_one       group or team work, not one-to-one support
+      fit 1.0 x w0.4  digital_support  smartphone and device skills is a kind of digital support
+      record facts: slots=['FridayEvening'] (normalised); mode='in_person' (derived); distance_miles=1.0 (record); requirements=[] (record); format='group' (derived)
+      tags: R9: 'lead a group session'->facilitation, 'smartphone basics'->smartphone_skills, 'digital skills'->digital_support, 'group session'->group
+  [UNCONFIRMED] Youth reading mentor: fit 0.60, confidence 0.50
+      PASS     availability             Thursday evening is within your availability
+      PASS     location                 2 miles away, within your 3-mile limit
+      UNKNOWN  safeguarding_clearance   needs verified safeguarding clearance; you hold one but don't know if it is valid for this role
+      fit 1.0 x w0.6  one_to_one       one-to-one support
+      fit 0.0 x w0.4  digital_support  no sign of digital support
+      record facts: slots=['ThursdayEvening'] (normalised); mode='in_person' (derived); distance_miles=2.0 (record); requirements=['safeguarding_clearance'] (record); workforce_hint='child' (derived); format='one_to_one' (derived)
+      tags: R9: 'young readers'->literacy_support, 'one to one'->one_to_one, 'mentor'->mentoring
+  [CONFIRMED] Food parcel packer: fit 0.00, confidence 1.00
+      PASS     availability             Tuesday evening is within your availability
+      PASS     location                 2 miles away, within your 3-mile limit
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 0.0 x w0.6  one_to_one       group or team work, not one-to-one support
+      fit 0.0 x w0.4  digital_support  no sign of digital support
+      record facts: slots=['TuesdayEvening'] (normalised); mode='in_person' (derived); distance_miles=2.0 (record); requirements=[] (record); format='group' (derived)
+      tags: R9: 'pack parcels'->food_support, 'small team'->group
+  [EXCLUDED] Conversation partner: fit 0.60, confidence 0.00
+      PASS     availability             Monday evening is within your availability
+      FAIL     location                 5 miles away, beyond your 3-mile limit
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 1.0 x w0.6  one_to_one       one-to-one support
+      fit 0.0 x w0.4  digital_support  no sign of digital support
+      record facts: slots=['MondayEvening'] (normalised); mode='in_person' (derived); distance_miles=5.0 (record); requirements=[] (record); format='one_to_one' (derived)
+      tags: R9: 'practise english'->language_support, 'individually'->one_to_one
+  [EXCLUDED] Community café host: fit 0.00, confidence 0.00
+      FAIL     availability             Tuesday morning or Tuesday afternoon is outside your availability
+      PASS     location                 1 mile away, within your 3-mile limit
+      PASS     requirements             no extra requirement listed in the record (the record's claim, rule R5)
+      fit 0.0 x w0.6  one_to_one       does not say if it is one to one or group
+      fit 0.0 x w0.4  digital_support  no sign of digital support
+      record facts: slots=['TuesdayMorning', 'TuesdayAfternoon'] (derived); mode='in_person' (derived); distance_miles=1.0 (record); requirements=[] (record); format=None (missing)
+      tags: R9: 'serve refreshments'->hospitality
+

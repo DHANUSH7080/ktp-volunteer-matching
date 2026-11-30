@@ -1,0 +1,25 @@
+PARAPHRASE TEST: 11/22 expected concepts recognised (50%) in wordings the concept map was not built from
+  MISS  Support individuals to get online
+        missed: one_to_one
+  MISS  Sit with someone and help them fill in a benefits application on the computer
+        missed: one_to_one, digital_support
+  MISS  Buddy up with an isolated person on video calls
+        missed: one_to_one, digital_support
+  MISS  Show residents how to book GP appointments on the NHS app
+        missed: digital_support
+  MISS  Teach a small class how to use email
+        missed: digital_support
+  MISS  One-to-one IT help in the library
+        missed: digital_support
+  MISS  Help people set up online banking
+        missed: digital_support
+  OK    Run a drop-in internet session for groups
+  OK    Mentor a young person 1:1 with their reading
+  MISS  Chat in English with newcomers, one at a time
+        missed: one_to_one
+  MISS  Sort donations at the food bank with other volunteers
+        missed: group
+  OK    Help a learner practise using a smartphone
+
+Read: the concept map handles the supplied records but misses many new phrasings. This is the main
+argument for a learned similarity model as a *suggestion* layer, with a person approving new links.

@@ -1,0 +1,138 @@
+====================================================================================================
+Case A - Online or in person
+====================================================================================================
+Input: "I'd like to help people one to one, ideally using the digital support skills I already have.
+I can only volunteer on weekday evenings. Online is fine, but I can't travel more than three miles.
+I don't know if my safeguarding clearance is valid for a new role."
+
+How the input was read (requirements first, then preferences):
+type           field                   value                            source     words                                                       
+-------------  ----------------------  -------------------------------  ---------  ------------------------------------------------------------
+hard limit     availability            Mon, Tue, Wed, Thu, Fri evening  volunteer  'I can only volunteer on weekday evenings' -> weekday evenin
+hard limit     online_ok               True                             volunteer  Online is fine                                              
+hard limit     in_person_ok            True                             volunteer  I can't travel more than three miles (so in person is possib
+hard limit     max_travel_miles        3                                volunteer  I can't travel more than three miles                        
+fact (status)  safeguarding_clearance  held_validity_unknown            volunteer  I don't know if my safeguarding clearance is valid for a new
+preference     one_to_one              weight 0.6                       volunteer  I'd like to help people one to one                          
+preference     digital_support         weight 0.4                       volunteer  ideally using the digital support skills I already have     
+Assumptions made:
+  - A1 (R8): 'weekday' means Monday to Friday, so Friday evening counts.
+
+SHORTLIST (up to 3):
+  1. Digital access buddy  --  Strong fit  (fit 1.00 x confidence 1.00 = 1.00)
+     For the volunteer: Matches what you asked for: one-to-one support; helping people get online is
+     a kind of digital support. Works for you: Wednesday evening is within your availability;
+     online, which you said is fine.
+  2. Form-filling volunteer  --  Strong fit, not yet confirmed  (fit 1.00 x confidence 0.80 = 0.80)
+     For the volunteer: Matches what you asked for: one-to-one support; help with online forms is a
+     kind of digital support. Works for you: Thursday evening is within your availability. Still to
+     confirm: in person, but the distance is not recorded, so we can't confirm it is within 3 miles.
+     The coordinator will find this out.
+     Coordinator to check: Ask the organisation for the venue location of 'Form-filling volunteer'
+     and confirm it is within the volunteer's travel limit.
+  3. Digital skills facilitator  --  Viable, weaker fit  (fit 0.40 x confidence 1.00 = 0.40)
+     For the volunteer: Matches what you asked for: smartphone and device skills is a kind of
+     digital support. Doesn't match: group or team work, not one-to-one support. Works for you:
+     Friday evening is within your availability; 1 mile away, within your 3-mile limit.
+
+NOT RECOMMENDED, AND WHY:
+  - Youth reading mentor: ranked 4: weaker fit, not yet confirmed (score 0.30); Matches what you
+  asked for: one-to-one support. Doesn't match: no sign of digital support. Works for you: Thursday
+  evening is within your availability; 2 miles away, within your 3-mile limit. Still to confirm: it
+  needs verified safeguarding clearance; you hold one but don't know if it is valid for this role.
+  The coordinator will help you check this before you start.
+  - Food parcel packer: feasible, but fit 0.00 is below the 0.25 threshold (group or team work, not
+  one-to-one support; no sign of digital support)
+  - Conversation partner: 5 miles away, beyond your 3-mile limit
+  - Community café host: Tuesday morning or Tuesday afternoon is outside your availability
+
+BEST NEXT QUESTIONS (the answers that would change this shortlist most):
+  1. Ask the coordinator: How far is the 'Form-filling volunteer' venue from the volunteer? (limit 3
+  miles)
+     If yes -> Digital access buddy, Form-filling volunteer, Digital skills facilitator.  If no ->
+     Digital access buddy, Digital skills facilitator, Youth reading mentor.
+  2. Ask the volunteer, then coordinator: What type of DBS check is your certificate (basic,
+  standard or enhanced), does it cover the child workforce, and is it on the DBS Update Service?
+     If yes -> Digital access buddy, Form-filling volunteer, Youth reading mentor.  If no -> Digital
+     access buddy, Form-filling volunteer, Digital skills facilitator.
+
+NEAR MISSES (excluded by one of the volunteer's own limits; for discussion, not to push):
+  - If the volunteer could travel up to 5 miles (now 3): Conversation partner would be 'Viable, weaker fit' (fit 0.60).
+
+====================================================================================================
+Case B - In person only
+====================================================================================================
+Input: "I'd like to help people one to one, ideally using the digital support skills I already have.
+I can only volunteer on weekday evenings. Online is fine, but I can't travel more than three miles.
+I don't know if my safeguarding clearance is valid for a new role. [Change: The same volunteer can
+no longer volunteer online. Everything else stays the same.]"
+
+How the input was read (requirements first, then preferences):
+type           field                   value                            source     words                                                       
+-------------  ----------------------  -------------------------------  ---------  ------------------------------------------------------------
+hard limit     availability            Mon, Tue, Wed, Thu, Fri evening  volunteer  'I can only volunteer on weekday evenings' -> weekday evenin
+hard limit     online_ok               False                            volunteer  The same volunteer can no longer volunteer online           
+hard limit     in_person_ok            True                             volunteer  I can't travel more than three miles (so in person is possib
+hard limit     max_travel_miles        3                                volunteer  I can't travel more than three miles                        
+fact (status)  safeguarding_clearance  held_validity_unknown            volunteer  I don't know if my safeguarding clearance is valid for a new
+preference     one_to_one              weight 0.6                       volunteer  I'd like to help people one to one                          
+preference     digital_support         weight 0.4                       volunteer  ideally using the digital support skills I already have     
+Assumptions made:
+  - A1 (R8): 'weekday' means Monday to Friday, so Friday evening counts.
+
+SHORTLIST (up to 3):
+  1. Form-filling volunteer  --  Strong fit, not yet confirmed  (fit 1.00 x confidence 0.80 = 0.80)
+     For the volunteer: Matches what you asked for: one-to-one support; help with online forms is a
+     kind of digital support. Works for you: Thursday evening is within your availability. Still to
+     confirm: in person, but the distance is not recorded, so we can't confirm it is within 3 miles.
+     The coordinator will find this out.
+     Coordinator to check: Ask the organisation for the venue location of 'Form-filling volunteer'
+     and confirm it is within the volunteer's travel limit.
+  2. Digital skills facilitator  --  Viable, weaker fit  (fit 0.40 x confidence 1.00 = 0.40)
+     For the volunteer: Matches what you asked for: smartphone and device skills is a kind of
+     digital support. Doesn't match: group or team work, not one-to-one support. Works for you:
+     Friday evening is within your availability; 1 mile away, within your 3-mile limit.
+  3. Youth reading mentor  --  Weaker fit, not yet confirmed  (fit 0.60 x confidence 0.50 = 0.30)
+     For the volunteer: Matches what you asked for: one-to-one support. Doesn't match: no sign of
+     digital support. Works for you: Thursday evening is within your availability; 2 miles away,
+     within your 3-mile limit. Still to confirm: it needs verified safeguarding clearance; you hold
+     one but don't know if it is valid for this role. The coordinator will help you check this
+     before you start.
+     Coordinator to check: Safeguarding for 'Youth reading mentor': check the volunteer's existing
+     DBS certificate covers child workforce at the level this role needs. If it is on the DBS Update
+     Service and the level and workforce match, do a status check with the volunteer's consent;
+     otherwise start a new application. Do not refer until this is resolved.
+  Note: none of these is both confirmed and a strong fit. The first result depends on a fact we do
+  not have yet.
+
+NOT RECOMMENDED, AND WHY:
+  - Food parcel packer: feasible, but fit 0.00 is below the 0.25 threshold (group or team work, not
+  one-to-one support; no sign of digital support)
+  - Digital access buddy: online only, and you can't volunteer online
+  - Conversation partner: 5 miles away, beyond your 3-mile limit
+  - Community café host: Tuesday morning or Tuesday afternoon is outside your availability
+
+BEST NEXT QUESTIONS (the answers that would change this shortlist most):
+  1. Ask the coordinator: How far is the 'Form-filling volunteer' venue from the volunteer? (limit 3
+  miles)
+     If yes -> Form-filling volunteer, Digital skills facilitator, Youth reading mentor.  If no ->
+     Digital skills facilitator, Youth reading mentor.
+  2. Ask the volunteer, then coordinator: What type of DBS check is your certificate (basic,
+  standard or enhanced), does it cover the child workforce, and is it on the DBS Update Service?
+     If yes -> Form-filling volunteer, Youth reading mentor, Digital skills facilitator.  If no ->
+     Form-filling volunteer, Digital skills facilitator.
+
+NEAR MISSES (excluded by one of the volunteer's own limits; for discussion, not to push):
+  - If the volunteer could volunteer online: Digital access buddy would be 'Strong fit' (fit 1.00).
+  - If the volunteer could travel up to 5 miles (now 3): Conversation partner would be 'Viable, weaker fit' (fit 0.60).
+
+WHAT CHANGED FROM CASE A TO CASE B (same logic, one input changed):
+Role                        Case A                                 Case B                                        
+--------------------------  -------------------------------------  -------------------------------------  -------
+Digital access buddy        #1 Strong fit                          Excluded                               changed
+Form-filling volunteer      #2 Strong fit, not yet confirmed       #1 Strong fit, not yet confirmed       changed
+Digital skills facilitator  #3 Viable, weaker fit                  #2 Viable, weaker fit                  changed
+Youth reading mentor        #4 Weaker fit, not yet confirmed       #3 Weaker fit, not yet confirmed       changed
+Food parcel packer          Available, but not what you asked for  Available, but not what you asked for         
+Conversation partner        Excluded                               Excluded                                      
+Community café host         Excluded                               Excluded                                      

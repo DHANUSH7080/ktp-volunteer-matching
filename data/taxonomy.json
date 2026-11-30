@@ -1,0 +1,94 @@
+{
+  "_note": "A small hand-curated concept graph (SKOS-like). 'broader' = 'is a kind of'. 'phrases' are the wordings that point to a concept. 'disjoint' marks concepts that conflict. In a real system coordinators would review and extend this; it is the part most likely to be incomplete.",
+  "concepts": {
+    "one_to_one": {
+      "facet": "format",
+      "label": "one-to-one support",
+      "phrases": ["one to one", "1:1", "1 to 1", "individually", "individual", "on a personal basis", "single person"],
+      "disjoint": ["group"]
+    },
+    "group": {
+      "facet": "format",
+      "label": "group or team work",
+      "phrases": ["group session", "group", "groups", "small team", "alongside a team", "team", "class"],
+      "disjoint": ["one_to_one"]
+    },
+
+    "digital_support": {
+      "facet": "activity",
+      "label": "digital support",
+      "phrases": ["digital support", "digital skills", "digital help", "tech support", "it support", "computer skills"]
+    },
+    "getting_online": {
+      "facet": "activity",
+      "label": "helping people get online",
+      "broader": ["digital_support"],
+      "phrases": ["get online", "getting online", "go online", "digital access", "use the internet", "internet"]
+    },
+    "online_forms": {
+      "facet": "activity",
+      "label": "help with online forms",
+      "broader": ["digital_support", "form_help"],
+      "phrases": ["online forms", "online form", "online applications"]
+    },
+    "smartphone_skills": {
+      "facet": "activity",
+      "label": "smartphone and device skills",
+      "broader": ["digital_support"],
+      "phrases": ["smartphone", "smartphones", "smartphone basics", "mobile phone", "tablet"]
+    },
+
+    "admin_support": {
+      "facet": "activity",
+      "label": "practical admin support",
+      "phrases": ["admin", "paperwork"]
+    },
+    "form_help": {
+      "facet": "activity",
+      "label": "help with forms",
+      "broader": ["admin_support"],
+      "phrases": ["form filling", "forms"]
+    },
+
+    "learning_support": {
+      "facet": "activity",
+      "label": "learning support",
+      "phrases": ["tutoring", "learning support", "teaching"]
+    },
+    "literacy_support": {
+      "facet": "activity",
+      "label": "reading and literacy support",
+      "broader": ["learning_support"],
+      "phrases": ["reading", "young readers", "readers", "literacy"]
+    },
+    "language_support": {
+      "facet": "activity",
+      "label": "English language practice",
+      "broader": ["learning_support"],
+      "phrases": ["practise english", "practice english", "english", "esol", "conversation"]
+    },
+    "mentoring": {
+      "facet": "activity",
+      "label": "mentoring",
+      "broader": ["learning_support"],
+      "phrases": ["mentor", "mentoring"]
+    },
+    "facilitation": {
+      "facet": "activity",
+      "label": "leading or facilitating sessions",
+      "broader": ["learning_support"],
+      "phrases": ["lead a group session", "facilitator", "facilitate", "run a session", "lead sessions"]
+    },
+
+    "hospitality": {
+      "facet": "activity",
+      "label": "hosting and refreshments",
+      "phrases": ["serve refreshments", "refreshments", "welcome visitors", "café", "cafe", "host"]
+    },
+    "food_support": {
+      "facet": "activity",
+      "label": "food parcels and food banks",
+      "phrases": ["food parcel", "food parcels", "pack parcels", "food bank", "packing"]
+    }
+  }
+}

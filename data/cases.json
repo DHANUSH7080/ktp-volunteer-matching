@@ -1,0 +1,22 @@
+{
+  "_note": "Volunteer inputs. Every value quotes the words it came from. Case B is defined as a change to Case A, exactly as the brief states it.",
+  "A": {
+    "label": "Case A - Online or in person",
+    "statement": "I'd like to help people one to one, ideally using the digital support skills I already have. I can only volunteer on weekday evenings. Online is fine, but I can't travel more than three miles. I don't know if my safeguarding clearance is valid for a new role.",
+    "availability": {"value": "weekday evenings", "quote": "I can only volunteer on weekday evenings"},
+    "online_ok": {"value": true, "quote": "Online is fine"},
+    "in_person_ok": {"value": true, "quote": "I can't travel more than three miles (so in person is possible within that)"},
+    "max_travel_miles": {"value": 3, "quote": "I can't travel more than three miles"},
+    "safeguarding_clearance": {"value": "held_validity_unknown", "quote": "I don't know if my safeguarding clearance is valid for a new role"},
+    "preferences": [
+      {"concept": "one_to_one", "weight": 0.6, "quote": "I'd like to help people one to one"},
+      {"concept": "digital_support", "weight": 0.4, "quote": "ideally using the digital support skills I already have"}
+    ]
+  },
+  "B": {
+    "label": "Case B - In person only",
+    "extends": "A",
+    "statement": "The same volunteer can no longer volunteer online. Everything else stays the same.",
+    "online_ok": {"value": false, "quote": "The same volunteer can no longer volunteer online"}
+  }
+}

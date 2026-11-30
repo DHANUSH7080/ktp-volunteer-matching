@@ -1,0 +1,21 @@
+{
+  "_note": "Written BEFORE the engine was run, from reading the records by hand. tests/test_cases.py checks the engine against this; the note reports any difference.",
+  "A": {
+    "shortlist": [
+      {"id": "digital_access_buddy", "status": "confirmed", "why": "one to one, digital, Wed evening, online allowed, no requirement listed"},
+      {"id": "form_filling_volunteer", "status": "unconfirmed", "why": "one to one and digital, but the distance is not recorded"},
+      {"id": "digital_skills_facilitator", "status": "confirmed", "why": "digital and within 1 mile, but a group session rather than one to one"}
+    ],
+    "excluded": ["community_cafe_host", "conversation_partner"],
+    "not_recommended_but_feasible_or_unknown": ["youth_reading_mentor", "food_parcel_packer"]
+  },
+  "B": {
+    "shortlist": [
+      {"id": "form_filling_volunteer", "status": "unconfirmed", "why": "best fit, distance not recorded"},
+      {"id": "digital_skills_facilitator", "status": "confirmed", "why": "digital but group"},
+      {"id": "youth_reading_mentor", "status": "unconfirmed", "why": "one to one, clearance not confirmed"}
+    ],
+    "excluded": ["digital_access_buddy", "community_cafe_host", "conversation_partner"],
+    "no_confirmed_strong_fit": true
+  }
+}

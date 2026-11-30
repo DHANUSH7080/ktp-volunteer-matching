@@ -1,0 +1,3 @@
+# The core (run.py, tests) needs nothing beyond Python 3.9+.
+# Only the optional web dashboard (app.py) needs this:
+streamlit>=1.50

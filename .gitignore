@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+app_previous.py
+# The written note is sent separately by email
+docs/

@@ -1,0 +1,58 @@
+SENSITIVITY: which parts of the ranking depend on a chosen number
+
+Discount for a missing record fact (default 0.80):
+  case A  0.20  Buddy > Facilitator > Reading
+  case A  0.30  Buddy > Facilitator > Forms   <-- changes here
+  case A  0.40  Buddy > Facilitator > Forms
+  case A  0.50  Buddy > Forms > Facilitator   <-- changes here
+  case A  0.60  Buddy > Forms > Facilitator
+  case A  0.70  Buddy > Forms > Facilitator
+  case A  0.80  Buddy > Forms > Facilitator
+  case A  0.90  Buddy > Forms > Facilitator
+  case A  1.00  Buddy > Forms > Facilitator
+  case B  0.20  Facilitator > Reading > Forms
+  case B  0.30  Facilitator > Forms > Reading   <-- changes here
+  case B  0.40  Facilitator > Forms > Reading
+  case B  0.50  Forms > Facilitator > Reading   <-- changes here
+  case B  0.60  Forms > Facilitator > Reading
+  case B  0.70  Forms > Facilitator > Reading
+  case B  0.80  Forms > Facilitator > Reading
+  case B  0.90  Forms > Facilitator > Reading
+  case B  1.00  Forms > Facilitator > Reading
+
+Discount for an unconfirmed eligibility check (default 0.50):
+  case A  0.20  Buddy > Forms > Facilitator
+  case A  0.30  Buddy > Forms > Facilitator
+  case A  0.40  Buddy > Forms > Facilitator
+  case A  0.50  Buddy > Forms > Facilitator
+  case A  0.60  Buddy > Forms > Facilitator
+  case A  0.70  Buddy > Forms > Reading   <-- changes here
+  case A  0.80  Buddy > Forms > Reading
+  case A  0.90  Buddy > Forms > Reading
+  case A  1.00  Buddy > Forms > Reading
+  case B  0.20  Forms > Facilitator > Reading
+  case B  0.30  Forms > Facilitator > Reading
+  case B  0.40  Forms > Facilitator > Reading
+  case B  0.50  Forms > Facilitator > Reading
+  case B  0.60  Forms > Facilitator > Reading
+  case B  0.70  Forms > Reading > Facilitator   <-- changes here
+  case B  0.80  Forms > Reading > Facilitator
+  case B  0.90  Forms > Reading > Facilitator
+  case B  1.00  Forms > Reading > Facilitator
+
+Weight on one-to-one (digital = 1 - this; default 0.60):
+  case A  0.30  Buddy > Forms > Facilitator
+  case A  0.40  Buddy > Forms > Facilitator
+  case A  0.50  Buddy > Forms > Facilitator
+  case A  0.60  Buddy > Forms > Facilitator
+  case A  0.70  Buddy > Forms > Reading   <-- changes here
+  case A  0.80  Buddy > Forms > Reading
+  case B  0.30  Forms > Facilitator > Reading
+  case B  0.40  Forms > Facilitator > Reading
+  case B  0.50  Forms > Facilitator > Reading
+  case B  0.60  Forms > Facilitator > Reading
+  case B  0.70  Forms > Reading > Facilitator   <-- changes here
+  case B  0.80  Forms > Reading   <-- changes here
+
+Read: positions that never change are robust to these choices; a '<--' marks a decision boundary
+that should be set with coordinators and volunteers, not by the developer.

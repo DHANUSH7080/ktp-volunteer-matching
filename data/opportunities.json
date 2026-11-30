@@ -1,0 +1,55 @@
+{
+  "_note": "Records copied verbatim from the candidate pack. Nothing here is derived. All interpretation happens in broker/interpret.py and is tagged with its provenance.",
+  "_context": "All entries shown with a distance are in person. Distances are from the volunteer's location. 'None listed' means the supplied record lists no extra requirement.",
+  "records": [
+    {
+      "id": "digital_access_buddy",
+      "title": "Digital access buddy",
+      "involves": "Support adults individually to get online and use everyday services",
+      "when_where": "Wed evening · online",
+      "requirement": "None listed"
+    },
+    {
+      "id": "community_cafe_host",
+      "title": "Community café host",
+      "involves": "Welcome visitors and serve refreshments",
+      "when_where": "Tue daytime · 1 mile",
+      "requirement": "None listed"
+    },
+    {
+      "id": "youth_reading_mentor",
+      "title": "Youth reading mentor",
+      "involves": "Support young readers, one to one",
+      "when_where": "Thu evening · 2 miles",
+      "requirement": "Verified safeguarding clearance"
+    },
+    {
+      "id": "food_parcel_packer",
+      "title": "Food parcel packer",
+      "involves": "Pack parcels alongside a small team",
+      "when_where": "Tue evening · 2 miles",
+      "requirement": "None listed"
+    },
+    {
+      "id": "conversation_partner",
+      "title": "Conversation partner",
+      "involves": "Help adults practise English individually",
+      "when_where": "Mon evening · 5 miles",
+      "requirement": "None listed"
+    },
+    {
+      "id": "form_filling_volunteer",
+      "title": "Form-filling volunteer",
+      "involves": "Help people individually with online forms",
+      "when_where": "Thu evening · in person, distance not recorded",
+      "requirement": "None listed"
+    },
+    {
+      "id": "digital_skills_facilitator",
+      "title": "Digital skills facilitator",
+      "involves": "Lead a group session on smartphone basics",
+      "when_where": "Fri evening · 1 mile",
+      "requirement": "None listed"
+    }
+  ]
+}
